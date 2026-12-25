@@ -1,7 +1,7 @@
 // types/Food.ts
 export interface Food {
   fId: number;
-  fName: string;
+  foodName: string;
   fPrice: number;
   fQuantity: number;
   fDescription: string;

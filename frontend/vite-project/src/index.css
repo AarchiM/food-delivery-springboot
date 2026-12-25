@@ -1,30 +1,281 @@
-*{
+/* Full dark canvas */
+html,
+body,
+#root {
   margin: 0;
-  padding: 0;
-  background-color: #202020;
-  color: rgb(114, 91, 130);
+  min-height: 100%;
+  background-color: #0b0f17;
+  color: #f1f5f9;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .food-container {
+  --surface: #131a26;
+  --surface-hover: #182232;
+  --border: #263246;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #22c55e;
+  --accent-hover: #16a34a;
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(239, 68, 68, 0.4);
+  --focus-ring: rgba(34, 197, 94, 0.25);
+
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
-  gap: 20px; /* space between cards */
-  padding: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
 }
 
-.box-container {
-  border: 1px solid #3e3d3d;
-  border-radius: 8px;
-  padding: 16px;
-  box-sizing: border-box;
-}
-
-.buttons{
+/* Top search + Add Food bar */
+.food-container > div:first-child {
+  grid-column: 1 / -1;
   display: flex;
-  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
 }
-button{
-  padding: 5px;
-  background-color: black;
-  border-radius: 5px;
+
+.food-container input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.food-container input[type="search"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.food-container > div:first-child button {
+  padding: 0.8rem 1.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #052e16;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.food-container > div:first-child button:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+}
+
+/* Cards */
+.box-container {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.35rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.box-container:hover {
+  transform: translateY(-3px);
+  background: var(--surface-hover);
+  border-color: #3b4d6b;
+  box-shadow: 0 16px 32px -18px rgba(0, 0, 0, 0.85);
+}
+
+.box-container h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.box-container p {
+  margin: 0.25rem 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.box-container h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+/* Action buttons pinned to bottom of each card */
+.buttons {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.buttons button {
+  flex: 1;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.buttons button:first-child {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.buttons button:first-child:hover {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: #64748b;
+}
+
+.buttons button:last-child {
+  color: #fca5a5;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+}
+
+.buttons button:last-child:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .food-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .food-container {
+    grid-template-columns: 1fr;
+  }
+
+  .food-container > div:first-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+:root {
+  --bg: #2b2626;
+  --surface: #2b2626;
+  --text: #605b5b;
+  --muted: #52525b;
+  --border: #5d5d6f;
+  --accent: #2a4a35;
+  --accent-hover: #0a2916;
+  --focus-ring: rgba(22, 163, 74, 0.22);
+  --radius: 12px;
+}
+
+.main-container {
+  max-width: 640px;
+  margin: 2.5rem auto;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px -12px rgba(0, 0, 0, 0.12);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+}
+
+.main-container h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.form-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.form-container label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Make Food Description span full width */
+.form-container label:has(#fdes) {
+  grid-column: 1 / -1;
+}
+
+.form-container input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.form-container input:hover {
+  border-color: #a1a1aa;
+}
+
+.form-container input:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.form-container button {
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+  padding: 0.8rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2b1a1a;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.form-container button:hover {
+  background: var(--accent-hover);
+}
+
+.form-container button:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 560px) {
+  .main-container {
+    margin: 1rem;
+    padding: 1.25rem;
+  }
+
+  .form-container {
+    grid-template-columns: 1fr;
+  }
 }

@@ -6,7 +6,7 @@ const AddFoodDetails = () => {
     const [foods, setFoods] = useState<Food[]>([]);
     const [newFood, setNewFood] = useState<Food>({
         fId: 0,
-        fName: "",
+        foodName: "",
         fDescription: "",
         fPrice: 0,
         fQuantity: 0
@@ -27,19 +27,22 @@ const AddFoodDetails = () => {
         }
     }
     return (
-        <div>
-            Enter Food Id: 
-            <input type="number" name="fId" id="fid" value={newFood?.fId} onChange={handleChange}/>
-            Enter Food Name: 
-            <input type="text" name="fName" id="fname" value={newFood?.fName} onChange={handleChange}/>
-            Enter Food Description: 
-            <input type="text" name="fDescription" id="fdes" value={newFood?.fDescription} onChange={handleChange}/>
-            Enter Food Price: 
-            <input type="number" name="fPrice" id="fprice" value={newFood?.fPrice} onChange={handleChange}/>
-            Enter Food Quantity: 
-            <input type="number" name="fQuantity" id="fqnty" value={newFood?.fQuantity} onChange={handleChange}/>
+        <div className='main-container'>
+            <h1>Food Details</h1>
+            <div className='form-container'>
+                Enter Food Id: 
+                <input type="number" name="fId" id="fid" value={newFood?.fId} onChange={handleChange}/>
+                Enter Food Name: 
+                <input type="text" name="foodName" id="foodName" value={newFood?.foodName} onChange={handleChange}/>
+                Enter Food Description: 
+                <input type="text" name="fDescription" id="fdes" value={newFood?.fDescription} onChange={handleChange}/>
+                Enter Food Price: 
+                <input type="number" name="fPrice" id="+fprice" value={newFood?.fPrice} onChange={handleChange}/>
+                Enter Food Quantity: 
+                <input type="number" name="fQuantity" id="fqnty" value={newFood?.fQuantity} onChange={handleChange}/>
 
-            <button onClick={addFoodDetails}>Add Food</button>
+                <button onClick={addFoodDetails}>Add Food</button>
+            </div>
         </div>
     )
 }

@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @CrossOrigin("http://localhost:5173/")
@@ -16,12 +17,18 @@ class FoodController{
 
     @GetMapping("foods")
     public List<Food> foods(){
+//        System.out.println("Getting call........");
         return service.getFoodsList();
     }
 
     @GetMapping("/foods/{foodId}")
     public Food foods(@PathVariable("foodId") int foodId){
         return service.getFood(foodId);
+    }
+
+    @GetMapping("/foods/search/{keyword}")
+    public List<Food> searchFoods(@PathVariable("keyword") String keyword){
+        return service.searchFoods(keyword);
     }
 
     @PostMapping("foods")

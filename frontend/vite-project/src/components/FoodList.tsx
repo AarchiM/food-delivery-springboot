@@ -5,6 +5,7 @@ import axios from "axios";
 
 const FoodList = () => {
     const [foods, setFoods] = useState<Food[]>([]);
+    const [search, setSearch] = useState<string>("");
     const navigate = useNavigate();
     useEffect(()=>{
         fetchAllData();
@@ -46,15 +47,23 @@ const FoodList = () => {
         }
     }
 
+    const handleSearchBox = async(e: React.ChangeEvent<HTMLInputElement>) => {
+        const keyword = e.target.value;
+        setSearch(keyword);
+        const res = await axios.get(`http://localhost:8080/api/foods/search/${keyword}`);
+        setFoods(res.data);
+    }   
+
     return (
         <div className='food-container'>
             <div>
+                <input type="search" name="search" id="search" value={search} onChange={handleSearchBox} />
                 <button onClick={addFoodDetails}>Add Food</button>
             </div>
             {
                 foods && foods.map((f) => {
                     return <div key={f.fId} className='box-container' onClick={() => openFoodDetailsPage(f.fId)}>
-                        <h1>{f.fName}</h1>
+                        <h1>{f.foodName}</h1>
                         <p>{f.fDescription}</p>
                         <h3>Price: INR {f.fPrice}</h3>
                         <p>Quantity : {f.fQuantity}</p>

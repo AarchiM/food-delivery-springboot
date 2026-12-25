@@ -20,7 +20,7 @@ const FoodDetailsPage = () => {
 
     return (
         <div key={food?.fId} className='box-container'>
-            <h1>{food?.fName}</h1>
+            <h1>{food?.foodName}</h1>
             <p>{food?.fDescription}</p>
             <h3>Price: INR {food?.fPrice}</h3>
             <p>Quantity : {food?.fQuantity}</p>
