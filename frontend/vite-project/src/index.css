@@ -1,0 +1,30 @@
+*{
+  margin: 0;
+  padding: 0;
+  background-color: #202020;
+  color: rgb(114, 91, 130);
+}
+
+.food-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+  gap: 20px; /* space between cards */
+  padding: 20px;
+}
+
+.box-container {
+  border: 1px solid #3e3d3d;
+  border-radius: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.buttons{
+  display: flex;
+  justify-content: space-between;
+}
+button{
+  padding: 5px;
+  background-color: black;
+  border-radius: 5px;
+}
